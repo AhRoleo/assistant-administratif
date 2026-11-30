@@ -1,0 +1,21 @@
+# Secrets (jamais commités)
+.env
+credentials.json
+token.json
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# MLflow + cache + sorties générées
+mlruns/
+mlartifacts/
+mlflow.db
+data/cache/
+data/eval_results/
+data/outbox.json
+
+# Notebooks
+.ipynb_checkpoints/

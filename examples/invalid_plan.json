@@ -1,0 +1,11 @@
+{
+  "reasoning": "Plan volontairement invalide : date au mauvais format, e-mail invalide, steps non consécutifs.",
+  "intent": "meeting_and_email",
+  "actions": [
+    {"step": 1, "tool_name": "create_meeting", "condition": "always",
+     "arguments": {"title": "Test", "date": "02/12/2026", "start_time": "15h", "duration_minutes": 30}},
+    {"step": 3, "tool_name": "send_email", "condition": "always",
+     "arguments": {"to": "sarah-at-esgi", "subject": "Test", "body": "{{meet_link}}"}}
+  ],
+  "clarification_question": null
+}

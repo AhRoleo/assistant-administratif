@@ -1,0 +1,15 @@
+{
+  "reasoning": "1) Vérifier 2026-12-02 15:00 pendant 45 min. 2) Si libre, créer 'Démo NLP' avec send_updates='none'. 3) Si libre, mail à sarah@esgi.fr avec {{meet_link}}.",
+  "intent": "meeting_and_email",
+  "actions": [
+    {"step": 1, "tool_name": "check_availability", "condition": "always",
+     "arguments": {"date": "2026-12-02", "start_time": "15:00", "duration_minutes": 45}},
+    {"step": 2, "tool_name": "create_meeting", "condition": "if_available",
+     "arguments": {"title": "Démo NLP", "date": "2026-12-02", "start_time": "15:00", "duration_minutes": 45,
+                   "attendees": ["sarah@esgi.fr"], "description": "Démo pipeline et MLflow", "send_updates": "none"}},
+    {"step": 3, "tool_name": "send_email", "condition": "if_available",
+     "arguments": {"to": "sarah@esgi.fr", "subject": "Démo NLP - lien Meet et slides MLflow",
+                   "body": "Salut Sarah, voici le lien Meet pour notre démo mercredi à 15h : {{meet_link}}. Peux-tu préparer les slides MLflow ?"}}
+  ],
+  "clarification_question": null
+}

@@ -1,0 +1,37 @@
+# Dépendances du projet assistant-mcp-nlp (Python >= 3.11)
+# Versions alignées sur uv.lock. Installation sans uv :
+#   python -m venv .venv && .venv\Scripts\activate
+#   pip install -r requirements.txt
+
+# --- LLM (Groq via API compatible OpenAI) ---
+openai==3.61.0
+
+# --- MCP (serveurs Calendar / Gmail + client stdio) ---
+mcp==2.3.0
+
+# --- Schémas et configuration ---
+pydantic==2.14.4
+python-dotenv==1.2.4
+tzdata==2026.6
+
+# --- TD1 : routeur ML ---
+scikit-learn==1.9.1
+joblib==1.6.0
+numpy==2.4.6
+pandas==3.1.2
+
+# --- TD4 : similarité cosinus des e-mails ---
+sentence-transformers==6.3.0
+
+# --- TD6 : suivi des expériences ---
+mlflow==3.18.0
+
+# --- Mode live Google (Calendar + Gmail) ---
+google-api-python-client==2.202.0
+google-auth-oauthlib==1.5.0
+google-auth-httplib2==0.4.4
+
+# --- Développement : tests et notebook d'analyse d'erreurs ---
+pytest==9.2.0
+ipykernel==7.4.0
+matplotlib==3.11.2

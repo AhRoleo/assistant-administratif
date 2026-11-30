@@ -1,0 +1,6 @@
+{
+  "reasoning": "Destinataire 'Marie' sans adresse e-mail : on ne doit pas en inventer, on demande.",
+  "intent": "send_email",
+  "actions": [],
+  "clarification_question": "Quelle est l'adresse e-mail de Marie ?"
+}

@@ -1,0 +1,17 @@
+{
+  "reference_date": "2026-11-30",
+  "timezone": "Europe/Paris",
+  "events": [
+    {"id": "evt-001", "title": "Réunion d'équipe", "date": "2026-11-30", "start_time": "10:00", "end_time": "11:00"},
+    {"id": "evt-002", "title": "Cours NLP", "date": "2026-12-01", "start_time": "09:00", "end_time": "12:30"},
+    {"id": "evt-003", "title": "Point alternance", "date": "2026-12-01", "start_time": "14:00", "end_time": "15:00"},
+    {"id": "evt-004", "title": "Cours Deep Learning", "date": "2026-12-02", "start_time": "09:00", "end_time": "12:00"},
+    {"id": "evt-005", "title": "Réunion projet annuel", "date": "2026-12-02", "start_time": "16:00", "end_time": "17:00"},
+    {"id": "evt-006", "title": "Entretien stage", "date": "2026-12-03", "start_time": "11:00", "end_time": "12:00"},
+    {"id": "evt-007", "title": "Séance de sport", "date": "2026-12-03", "start_time": "18:00", "end_time": "19:30"},
+    {"id": "evt-008", "title": "Examen NLP", "date": "2026-12-04", "start_time": "09:00", "end_time": "11:00"},
+    {"id": "evt-009", "title": "Déjeuner équipe", "date": "2026-12-04", "start_time": "12:30", "end_time": "14:00"},
+    {"id": "evt-010", "title": "Cours Big Data", "date": "2026-12-07", "start_time": "13:30", "end_time": "17:00"},
+    {"id": "evt-011", "title": "Soutenance projet", "date": "2026-12-08", "start_time": "10:00", "end_time": "11:30"}
+  ]
+}

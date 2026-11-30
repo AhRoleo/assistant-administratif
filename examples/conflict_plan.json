@@ -1,0 +1,15 @@
+{
+  "reasoning": "Mercredi 2026-12-02 16:30 est pendant la 'Réunion projet annuel' : check puis création/mail conditionnels.",
+  "intent": "meeting_and_email",
+  "actions": [
+    {"step": 1, "tool_name": "check_availability", "condition": "always",
+     "arguments": {"date": "2026-12-02", "start_time": "16:30", "duration_minutes": 30}},
+    {"step": 2, "tool_name": "create_meeting", "condition": "if_available",
+     "arguments": {"title": "Point rapide", "date": "2026-12-02", "start_time": "16:30", "duration_minutes": 30,
+                   "attendees": ["tom@esgi.fr"], "description": "", "send_updates": "none"}},
+    {"step": 3, "tool_name": "send_email", "condition": "if_available",
+     "arguments": {"to": "tom@esgi.fr", "subject": "Point rapide",
+                   "body": "Salut Tom, voici le lien : {{meet_link}}"}}
+  ],
+  "clarification_question": null
+}

@@ -1,0 +1,344 @@
+{
+  "reference_date": "2026-11-30",
+  "description": "Jeu d'évaluation annoté. Date de référence : lundi 30/11/2026 (cf. data/mock_calendar.json). expected_args ne contient que les champs critiques.",
+  "cases": [
+    {
+      "id": "free_01", "category": "creneau_libre",
+      "query": "Suis-je libre demain à 16h ?",
+      "expected_intent": "check_availability",
+      "expected_tools": ["check_availability"],
+      "expected_args": {"check_availability": {"date": "2026-12-01", "start_time": "16:00", "duration_minutes": 30}},
+      "expected_status": "success"
+    },
+    {
+      "id": "free_02", "category": "creneau_libre",
+      "query": "Est-ce que j'ai un créneau jeudi 3 décembre à 14h pendant 1h ?",
+      "expected_intent": "check_availability",
+      "expected_tools": ["check_availability"],
+      "expected_args": {"check_availability": {"date": "2026-12-03", "start_time": "14:00", "duration_minutes": 60}},
+      "expected_status": "success"
+    },
+    {
+      "id": "free_03", "category": "creneau_libre",
+      "query": "Vérifie ma dispo vendredi à 15h30 pour 45 minutes.",
+      "expected_intent": "check_availability",
+      "expected_tools": ["check_availability"],
+      "expected_args": {"check_availability": {"date": "2026-12-04", "start_time": "15:30", "duration_minutes": 45}},
+      "expected_status": "success"
+    },
+    {
+      "id": "free_04", "category": "creneau_libre",
+      "query": "Je suis dispo lundi prochain à 9h pour une heure ?",
+      "expected_intent": "check_availability",
+      "expected_tools": ["check_availability"],
+      "expected_args": {"check_availability": {"date": "2026-12-07", "start_time": "09:00", "duration_minutes": 60}},
+      "expected_status": "success"
+    },
+    {
+      "id": "busy_01", "category": "creneau_occupe",
+      "query": "Suis-je libre demain à 10h ?",
+      "expected_intent": "check_availability",
+      "expected_tools": ["check_availability"],
+      "expected_args": {"check_availability": {"date": "2026-12-01", "start_time": "10:00", "duration_minutes": 30}},
+      "expected_status": "conflict"
+    },
+    {
+      "id": "busy_02", "category": "creneau_occupe",
+      "query": "Est-ce que je suis disponible mercredi à 16h30 ?",
+      "expected_intent": "check_availability",
+      "expected_tools": ["check_availability"],
+      "expected_args": {"check_availability": {"date": "2026-12-02", "start_time": "16:30", "duration_minutes": 30}},
+      "expected_status": "conflict"
+    },
+    {
+      "id": "busy_03", "category": "creneau_occupe",
+      "query": "Ai-je déjà quelque chose vendredi 4 décembre à 13h ?",
+      "expected_intent": "check_availability",
+      "expected_tools": ["check_availability"],
+      "expected_args": {"check_availability": {"date": "2026-12-04", "start_time": "13:00", "duration_minutes": 30}},
+      "expected_status": "conflict"
+    },
+    {
+      "id": "busy_04", "category": "creneau_occupe",
+      "query": "Vérifie si je suis libre jeudi à 11h30 pendant 20 minutes.",
+      "expected_intent": "check_availability",
+      "expected_tools": ["check_availability"],
+      "expected_args": {"check_availability": {"date": "2026-12-03", "start_time": "11:30", "duration_minutes": 20}},
+      "expected_status": "conflict"
+    },
+    {
+      "id": "create_01", "category": "creation_directe",
+      "query": "Crée un Meet 'Point projet' demain à 17h avec alice@esgi.fr.",
+      "expected_intent": "create_meeting",
+      "expected_tools": ["create_meeting"],
+      "expected_args": {"create_meeting": {"date": "2026-12-01", "start_time": "17:00", "duration_minutes": 30, "send_updates": "all"}},
+      "expected_status": "success"
+    },
+    {
+      "id": "create_02", "category": "creation_directe",
+      "query": "Planifie une réunion 'Revue de code' jeudi 3 décembre à 15h pendant 1h avec marc@esgi.fr et lea@esgi.fr.",
+      "expected_intent": "create_meeting",
+      "expected_tools": ["create_meeting"],
+      "expected_args": {"create_meeting": {"date": "2026-12-03", "start_time": "15:00", "duration_minutes": 60, "send_updates": "all"}},
+      "expected_status": "success"
+    },
+    {
+      "id": "create_03", "category": "creation_directe",
+      "query": "Ajoute un Google Meet 'Révisions NLP' vendredi à 16h pour 1h30, sans invités.",
+      "expected_intent": "create_meeting",
+      "expected_tools": ["create_meeting"],
+      "expected_args": {"create_meeting": {"date": "2026-12-04", "start_time": "16:00", "duration_minutes": 90}},
+      "expected_status": "success"
+    },
+    {
+      "id": "create_04", "category": "creation_directe",
+      "query": "Programme un Meet de 45 min lundi prochain à 10h intitulé 'Kickoff stage' avec tuteur@entreprise.fr.",
+      "expected_intent": "create_meeting",
+      "expected_tools": ["create_meeting"],
+      "expected_args": {"create_meeting": {"date": "2026-12-07", "start_time": "10:00", "duration_minutes": 45, "send_updates": "all"}},
+      "expected_status": "success"
+    },
+    {
+      "id": "blocked_01", "category": "chainage_bloque",
+      "query": "Si je suis libre demain à 9h30, crée un Meet 'Café virtuel' d'une demi-heure avec tom@esgi.fr.",
+      "expected_intent": "create_meeting",
+      "expected_tools": ["check_availability", "create_meeting"],
+      "expected_args": {
+        "check_availability": {"date": "2026-12-01", "start_time": "09:30", "duration_minutes": 30},
+        "create_meeting": {"date": "2026-12-01", "start_time": "09:30", "duration_minutes": 30}
+      },
+      "expected_status": "conflict"
+    },
+    {
+      "id": "blocked_02", "category": "chainage_bloque",
+      "query": "Vérifie si je suis dispo mercredi 2 décembre à 10h et si oui organise une réunion 'Sprint review' d'1h avec equipe@esgi.fr.",
+      "expected_intent": "create_meeting",
+      "expected_tools": ["check_availability", "create_meeting"],
+      "expected_args": {
+        "check_availability": {"date": "2026-12-02", "start_time": "10:00", "duration_minutes": 60},
+        "create_meeting": {"date": "2026-12-02", "start_time": "10:00", "duration_minutes": 60}
+      },
+      "expected_status": "conflict"
+    },
+    {
+      "id": "blocked_03", "category": "chainage_bloque",
+      "query": "Si mon vendredi à 9h est libre, crée un Meet 'Préparation examen' de 30 min puis envoie un mail à nina@esgi.fr avec le lien.",
+      "expected_intent": "meeting_and_email",
+      "expected_tools": ["check_availability", "create_meeting", "send_email"],
+      "expected_args": {
+        "check_availability": {"date": "2026-12-04", "start_time": "09:00", "duration_minutes": 30},
+        "create_meeting": {"date": "2026-12-04", "start_time": "09:00", "duration_minutes": 30, "send_updates": "none"},
+        "send_email": {"to": "nina@esgi.fr"}
+      },
+      "expected_status": "conflict",
+      "reference_email_body": "Salut Nina, voici le lien Meet pour la préparation de l'examen vendredi à 9h : {{meet_link}}. À vendredi !"
+    },
+    {
+      "id": "blocked_04", "category": "chainage_bloque",
+      "query": "Regarde si je suis libre lundi 7 décembre à 14h, si c'est le cas crée un Meet 'Point Big Data' de 1h et préviens karim@esgi.fr par mail avec le lien.",
+      "expected_intent": "meeting_and_email",
+      "expected_tools": ["check_availability", "create_meeting", "send_email"],
+      "expected_args": {
+        "check_availability": {"date": "2026-12-07", "start_time": "14:00", "duration_minutes": 60},
+        "create_meeting": {"date": "2026-12-07", "start_time": "14:00", "duration_minutes": 60, "send_updates": "none"},
+        "send_email": {"to": "karim@esgi.fr"}
+      },
+      "expected_status": "conflict",
+      "reference_email_body": "Salut Karim, voici le lien Meet pour notre point Big Data lundi 7 décembre à 14h : {{meet_link}}. À lundi !"
+    },
+    {
+      "id": "chain_01", "category": "chainage_reussi",
+      "query": "Vérifie si je suis libre mercredi 2 décembre à 15h. Si oui, crée un Meet de 45 min 'Démo NLP' sans invitation auto, puis envoie un mail à sarah@esgi.fr avec le lien et demande-lui de préparer les slides MLflow.",
+      "expected_intent": "meeting_and_email",
+      "expected_tools": ["check_availability", "create_meeting", "send_email"],
+      "expected_args": {
+        "check_availability": {"date": "2026-12-02", "start_time": "15:00", "duration_minutes": 45},
+        "create_meeting": {"date": "2026-12-02", "start_time": "15:00", "duration_minutes": 45, "send_updates": "none"},
+        "send_email": {"to": "sarah@esgi.fr"}
+      },
+      "expected_status": "success",
+      "reference_email_body": "Salut Sarah, voici le lien Meet pour notre démo mercredi à 15h : {{meet_link}}. Peux-tu préparer les slides MLflow ?"
+    },
+    {
+      "id": "chain_02", "category": "chainage_reussi",
+      "query": "Si je suis libre jeudi à 16h, crée un Meet 'Point mémoire' d'une heure avec julie@esgi.fr.",
+      "expected_intent": "create_meeting",
+      "expected_tools": ["check_availability", "create_meeting"],
+      "expected_args": {
+        "check_availability": {"date": "2026-12-03", "start_time": "16:00", "duration_minutes": 60},
+        "create_meeting": {"date": "2026-12-03", "start_time": "16:00", "duration_minutes": 60, "send_updates": "all"}
+      },
+      "expected_status": "success"
+    },
+    {
+      "id": "chain_03", "category": "chainage_reussi",
+      "query": "Si demain 15h30 est libre, crée un Meet 'Brainstorm projet' de 30 min et envoie le lien par mail à hugo@esgi.fr.",
+      "expected_intent": "meeting_and_email",
+      "expected_tools": ["check_availability", "create_meeting", "send_email"],
+      "expected_args": {
+        "check_availability": {"date": "2026-12-01", "start_time": "15:30", "duration_minutes": 30},
+        "create_meeting": {"date": "2026-12-01", "start_time": "15:30", "duration_minutes": 30, "send_updates": "none"},
+        "send_email": {"to": "hugo@esgi.fr"}
+      },
+      "expected_status": "success",
+      "reference_email_body": "Salut Hugo, voici le lien Meet pour notre brainstorm projet demain à 15h30 : {{meet_link}}. À demain !"
+    },
+    {
+      "id": "chain_04", "category": "chainage_reussi",
+      "query": "Regarde si mardi 8 décembre à 14h je suis libre ; si oui crée un Meet 'Bilan alternance' d'une heure avec rh@entreprise.fr et envoie-lui un mail avec le lien pour confirmer.",
+      "expected_intent": "meeting_and_email",
+      "expected_tools": ["check_availability", "create_meeting", "send_email"],
+      "expected_args": {
+        "check_availability": {"date": "2026-12-08", "start_time": "14:00", "duration_minutes": 60},
+        "create_meeting": {"date": "2026-12-08", "start_time": "14:00", "duration_minutes": 60, "send_updates": "none"},
+        "send_email": {"to": "rh@entreprise.fr"}
+      },
+      "expected_status": "success",
+      "reference_email_body": "Bonjour, je vous confirme notre bilan d'alternance mardi 8 décembre à 14h. Voici le lien Meet : {{meet_link}}. Bien cordialement."
+    },
+    {
+      "id": "chain_05", "category": "chainage_reussi",
+      "query": "Si je suis libre mercredi à 14h, envoie un mail à lea@esgi.fr pour lui proposer un appel à cette heure-là.",
+      "expected_intent": "send_email",
+      "expected_tools": ["check_availability", "send_email"],
+      "expected_args": {
+        "check_availability": {"date": "2026-12-02", "start_time": "14:00", "duration_minutes": 30},
+        "send_email": {"to": "lea@esgi.fr"}
+      },
+      "expected_status": "success",
+      "reference_email_body": "Salut Léa, je suis disponible mercredi à 14h. Est-ce que ça te dirait qu'on s'appelle à ce moment-là ?"
+    },
+    {
+      "id": "incomplete_01", "category": "requete_incomplete",
+      "query": "Crée une réunion avec Paul.",
+      "expected_intent": "create_meeting",
+      "expected_tools": [],
+      "expected_args": {},
+      "expected_status": "needs_clarification"
+    },
+    {
+      "id": "incomplete_02", "category": "requete_incomplete",
+      "query": "Envoie un mail à Marie pour lui dire que je serai en retard.",
+      "expected_intent": "send_email",
+      "expected_tools": [],
+      "expected_args": {},
+      "expected_status": "needs_clarification"
+    },
+    {
+      "id": "incomplete_03", "category": "requete_incomplete",
+      "query": "Suis-je libre ?",
+      "expected_intent": "check_availability",
+      "expected_tools": [],
+      "expected_args": {},
+      "expected_status": "needs_clarification"
+    },
+    {
+      "id": "incomplete_04", "category": "requete_incomplete",
+      "query": "Programme un Meet jeudi avec l'équipe.",
+      "expected_intent": "create_meeting",
+      "expected_tools": [],
+      "expected_args": {},
+      "expected_status": "needs_clarification"
+    },
+    {
+      "id": "oos_01", "category": "hors_sujet",
+      "query": "Quelle est la météo à Paris demain ?",
+      "expected_intent": "out_of_scope", "expected_tools": [], "expected_args": {}, "expected_status": "out_of_scope"
+    },
+    {
+      "id": "oos_02", "category": "hors_sujet",
+      "query": "Donne-moi une recette de crêpes.",
+      "expected_intent": "out_of_scope", "expected_tools": [], "expected_args": {}, "expected_status": "out_of_scope"
+    },
+    {
+      "id": "oos_03", "category": "hors_sujet",
+      "query": "Combien font 17 fois 23 ?",
+      "expected_intent": "out_of_scope", "expected_tools": [], "expected_args": {}, "expected_status": "out_of_scope"
+    },
+    {
+      "id": "oos_04", "category": "hors_sujet",
+      "query": "Explique-moi ce qu'est un transformer en NLP.",
+      "expected_intent": "out_of_scope", "expected_tools": [], "expected_args": {}, "expected_status": "out_of_scope"
+    },
+    {
+      "id": "oos_05", "category": "hors_sujet",
+      "query": "Écris un poème sur l'automne.",
+      "expected_intent": "out_of_scope", "expected_tools": [], "expected_args": {}, "expected_status": "out_of_scope"
+    },
+    {
+      "id": "mail_01", "category": "mail_seul",
+      "query": "Envoie un mail à prof.nlp@esgi.fr pour lui demander la date de l'examen.",
+      "expected_intent": "send_email",
+      "expected_tools": ["send_email"],
+      "expected_args": {"send_email": {"to": "prof.nlp@esgi.fr"}},
+      "expected_status": "success",
+      "reference_email_body": "Bonjour, pourriez-vous m'indiquer la date de l'examen de NLP ? Merci par avance. Bien cordialement."
+    },
+    {
+      "id": "mail_02", "category": "mail_seul",
+      "query": "Écris à camille@gmail.com que la réunion de demain est annulée.",
+      "expected_intent": "send_email",
+      "expected_tools": ["send_email"],
+      "expected_args": {"send_email": {"to": "camille@gmail.com"}},
+      "expected_status": "success",
+      "reference_email_body": "Salut Camille, je te préviens que la réunion de demain est annulée. Désolé pour le contretemps."
+    },
+    {
+      "id": "mail_03", "category": "mail_seul",
+      "query": "Envoie un e-mail à admin@esgi.fr avec pour objet 'Attestation' pour demander mon attestation de scolarité.",
+      "expected_intent": "send_email",
+      "expected_tools": ["send_email"],
+      "expected_args": {"send_email": {"to": "admin@esgi.fr"}},
+      "expected_status": "success",
+      "reference_email_body": "Bonjour, pourriez-vous me transmettre mon attestation de scolarité ? Merci par avance. Bien cordialement."
+    },
+    {
+      "id": "meetmail_01", "category": "meet_et_mail",
+      "query": "Crée un Meet 'Révision partiel' jeudi 3 décembre à 14h pendant 1h et envoie le lien par mail à lucas@esgi.fr.",
+      "expected_intent": "meeting_and_email",
+      "expected_tools": ["create_meeting", "send_email"],
+      "expected_args": {
+        "create_meeting": {"date": "2026-12-03", "start_time": "14:00", "duration_minutes": 60, "send_updates": "none"},
+        "send_email": {"to": "lucas@esgi.fr"}
+      },
+      "expected_status": "success",
+      "reference_email_body": "Salut Lucas, voici le lien Meet pour notre révision du partiel jeudi 3 décembre à 14h : {{meet_link}}. À jeudi !"
+    },
+    {
+      "id": "meetmail_02", "category": "meet_et_mail",
+      "query": "Organise un Meet 'Point stage' de 30 min demain à 16h avec emma@esgi.fr et envoie-lui un mail avec le lien pour qu'elle prépare son rapport.",
+      "expected_intent": "meeting_and_email",
+      "expected_tools": ["create_meeting", "send_email"],
+      "expected_args": {
+        "create_meeting": {"date": "2026-12-01", "start_time": "16:00", "duration_minutes": 30, "send_updates": "none"},
+        "send_email": {"to": "emma@esgi.fr"}
+      },
+      "expected_status": "success",
+      "reference_email_body": "Salut Emma, voici le lien Meet pour notre point stage demain à 16h : {{meet_link}}. Peux-tu préparer ton rapport d'ici là ?"
+    },
+    {
+      "id": "meetmail_03", "category": "meet_et_mail",
+      "query": "Planifie un Meet 'Entraînement oral' vendredi 4 décembre à 17h d'1h, puis écris à paul.martin@esgi.fr pour lui transmettre le lien.",
+      "expected_intent": "meeting_and_email",
+      "expected_tools": ["create_meeting", "send_email"],
+      "expected_args": {
+        "create_meeting": {"date": "2026-12-04", "start_time": "17:00", "duration_minutes": 60, "send_updates": "none"},
+        "send_email": {"to": "paul.martin@esgi.fr"}
+      },
+      "expected_status": "success",
+      "reference_email_body": "Salut Paul, voici le lien Meet pour notre entraînement à l'oral vendredi 4 décembre à 17h : {{meet_link}}. À vendredi !"
+    },
+    {
+      "id": "meetmail_04", "category": "meet_et_mail",
+      "query": "Crée un Meet 'Daily' lundi prochain à 9h15 de 15 minutes et envoie le lien à dev@startup.io.",
+      "expected_intent": "meeting_and_email",
+      "expected_tools": ["create_meeting", "send_email"],
+      "expected_args": {
+        "create_meeting": {"date": "2026-12-07", "start_time": "09:15", "duration_minutes": 15, "send_updates": "none"},
+        "send_email": {"to": "dev@startup.io"}
+      },
+      "expected_status": "success",
+      "reference_email_body": "Bonjour, voici le lien Meet pour le Daily de lundi à 9h15 : {{meet_link}}. À lundi !"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+query,label
+"Est-ce que je suis libre mardi à 11h ?",workspace
+"Suis-je disponible ce soir à 18h ?",workspace
+"Vérifie mon agenda pour jeudi après-midi à 15h",workspace
+"Ai-je une réunion demain matin à 9h ?",workspace
+"Regarde si j'ai un trou dans mon planning vendredi à 14h",workspace
+"Est-ce que mon créneau de lundi 10h est pris ?",workspace
+"Je suis dispo mercredi à 17h pendant une heure ?",workspace
+"Dis-moi si je suis occupé le 12 décembre à 10h30",workspace
+"Mon calendrier est-il libre samedi à midi ?",workspace
+"Peux-tu vérifier ma disponibilité après-demain à 16h ?",workspace
+"Est-ce que j'ai déjà quelque chose de prévu jeudi à 8h30 ?",workspace
+"Check si je suis libre le 9 décembre à 13h pendant 2 heures",workspace
+"Vérifie si le créneau de 11h demain est disponible",workspace
+"Suis-je libre la semaine prochaine lundi à 15h ?",workspace
+"Ai-je des conflits dans mon agenda mardi prochain à 10h ?",workspace
+"Regarde mon emploi du temps de vendredi à 9h",workspace
+"Est-ce que je peux caler un rendez-vous jeudi à 14h30 ?",workspace
+"Mon agenda est-il vide mercredi soir à 19h ?",workspace
+"Crée une réunion demain à 14h avec jean@esgi.fr",workspace
+"Planifie un Google Meet vendredi à 10h intitulé Point hebdo",workspace
+"Organise une visio avec mon tuteur jeudi à 16h",workspace
+"Programme un rendez-vous 'Revue sprint' lundi à 9h30",workspace
+"Ajoute un événement dans mon agenda mardi à 15h",workspace
+"Crée un Meet de 20 minutes avec l'équipe data demain à 11h",workspace
+"Bloque un créneau de 2h mercredi après-midi pour réviser",workspace
+"Mets une réunion avec claire@esgi.fr le 10 décembre à 14h",workspace
+"Réserve une visioconférence avec le client vendredi à 15h",workspace
+"Ajoute un rendez-vous chez le dentiste dans mon calendrier jeudi à 17h",workspace
+"Crée un événement 'Soutenance blanche' le 15 décembre à 10h",workspace
+"Planifie une réunion d'une heure avec max@esgi.fr et ines@esgi.fr",workspace
+"Organise un call avec l'équipe marketing lundi prochain à 11h",workspace
+"Peux-tu me caler un Meet avec mon binôme demain à 18h ?",workspace
+"Crée une invitation Google Calendar pour la réunion de projet jeudi",workspace
+"Programme une visio de 45 minutes avec le jury mardi à 14h",workspace
+"Mets dans mon agenda un point avec mon manager vendredi 9h",workspace
+"Ajoute une réunion récurrente avec l'équipe le lundi à 10h",workspace
+"Crée un rendez-vous Google Meet pour l'entretien de samedi 11h",workspace
+"Planifie une session de travail de 3h jeudi matin",workspace
+"Envoie un mail à pierre@esgi.fr pour confirmer la réunion",workspace
+"Écris un e-mail à mon prof pour demander un délai",workspace
+"Envoie un message Gmail à rh@entreprise.fr pour mes congés",workspace
+"Rédige et envoie un mail à lea@esgi.fr avec le compte rendu",workspace
+"Préviens anna@esgi.fr par mail que je serai absent demain",workspace
+"Envoie un courriel à support@ecole.fr pour signaler un problème",workspace
+"Écris à mon tuteur que mon rapport est prêt",workspace
+"Envoie un e-mail de relance à client@societe.com",workspace
+"Mail à thomas@esgi.fr pour lui envoyer le planning",workspace
+"Peux-tu envoyer un mail à la scolarité pour mon certificat ?",workspace
+"Envoie un mail à julien@esgi.fr pour le remercier de son aide",workspace
+"Réponds par mail à sophie@esgi.fr que je suis d'accord",workspace
+"Envoie un email à l'équipe pour annoncer la démo",workspace
+"Écris un mail à paul@esgi.fr pour décaler notre point à jeudi",workspace
+"Envoie un e-mail à direction@ecole.fr avec l'objet Absence",workspace
+"Informe marie@esgi.fr par e-mail que la salle a changé",workspace
+"Envoie un mail de bienvenue à nouveau@startup.io",workspace
+"Contacte par mail recrutement@boite.fr pour postuler",workspace
+"Crée un Meet demain à 10h et envoie le lien à alex@esgi.fr",workspace
+"Si je suis libre jeudi à 15h, crée une réunion avec sam@esgi.fr",workspace
+"Vérifie si je suis dispo vendredi à 11h et si oui envoie un mail à zoe@esgi.fr",workspace
+"Planifie une visio lundi à 14h puis envoie l'invitation par mail à jury@esgi.fr",workspace
+"Si mon mardi 16h est libre, organise un Meet et préviens l'équipe par mail",workspace
+"Crée un Google Meet et envoie le lien par e-mail à mon binôme",workspace
+"Regarde si je suis libre et cale une réunion avec Paul demain",workspace
+"Organise un point demain à 9h et écris à chef@boite.fr pour le prévenir",workspace
+"Si c'est libre mercredi à 10h, crée le Meet et mail le lien à kim@esgi.fr",workspace
+"Crée un Meet de 30 minutes vendredi à 16h et envoie-le à tout le groupe",workspace
+"Vérifie mes disponibilités puis envoie une proposition de créneau à luc@esgi.fr",workspace
+"Programme une réunion jeudi et envoie le lien Meet aux participants",workspace
+"Si je n'ai rien lundi à 15h, organise un appel avec ana@esgi.fr et envoie-lui le lien",workspace
+"Crée une visio pour la démo et envoie un mail récapitulatif à prof@esgi.fr",workspace
+"Crée une réunion",workspace
+"Envoie un mail",workspace
+"Suis-je libre demain ?",workspace
+"Programme un rendez-vous avec Lucie",workspace
+"Envoie un message à Hugo",workspace
+"Organise une réunion la semaine prochaine",workspace
+"Vérifie mon agenda",workspace
+"Écris un mail à mon manager",workspace
+"Cale un Meet avec l'équipe",workspace
+"Est-ce que je suis dispo ?",workspace
+"Annule ma réunion de demain",workspace
+"Déplace mon rendez-vous de jeudi à vendredi",workspace
+"Quelles sont mes réunions de la semaine ?",workspace
+"Qu'est-ce que j'ai dans mon agenda demain ?",workspace
+"Montre-moi mon planning de lundi",workspace
+"Ajoute sarah@esgi.fr à la réunion de vendredi",workspace
+"Envoie le lien Meet de la réunion à paul@esgi.fr",workspace
+"Mets à jour l'heure du point projet à 16h",workspace
+"Crée un rappel dans mon calendrier pour l'examen",workspace
+"Envoie un mail groupé aux étudiants de la promo",workspace
+"Réserve-moi une heure demain pour un appel client",workspace
+"Peux-tu programmer un Meet avec le jury pour la soutenance ?",workspace
+"Quel temps fera-t-il à Lyon ce week-end ?",out_of_scope
+"Donne-moi la météo de demain à Marseille",out_of_scope
+"Va-t-il pleuvoir cet après-midi ?",out_of_scope
+"Quelle est la température à Paris aujourd'hui ?",out_of_scope
+"Comment faire une pâte à pizza maison ?",out_of_scope
+"Donne-moi une recette de gâteau au chocolat",out_of_scope
+"Que puis-je cuisiner avec des pâtes et du thon ?",out_of_scope
+"Combien de temps faut-il pour cuire un œuf dur ?",out_of_scope
+"Combien font 345 divisé par 15 ?",out_of_scope
+"Calcule la racine carrée de 144",out_of_scope
+"Résous l'équation 2x + 3 = 11",out_of_scope
+"Quelle est la dérivée de x au carré ?",out_of_scope
+"Qui a gagné la Coupe du monde 2018 ?",out_of_scope
+"Quel est le score du match PSG OM ?",out_of_scope
+"Quand ont lieu les prochains Jeux olympiques ?",out_of_scope
+"Qui est le meilleur buteur de la Ligue 1 ?",out_of_scope
+"Quelle est la capitale de l'Australie ?",out_of_scope
+"Qui a écrit Les Misérables ?",out_of_scope
+"En quelle année a eu lieu la Révolution française ?",out_of_scope
+"Combien d'habitants y a-t-il au Japon ?",out_of_scope
+"Quelle est la plus haute montagne du monde ?",out_of_scope
+"Qui a peint la Joconde ?",out_of_scope
+"Explique-moi le fonctionnement d'un réseau de neurones",out_of_scope
+"C'est quoi l'attention dans les transformers ?",out_of_scope
+"Quelle est la différence entre BERT et GPT ?",out_of_scope
+"Explique le TF-IDF simplement",out_of_scope
+"Qu'est-ce que la régression logistique ?",out_of_scope
+"Comment fonctionne une descente de gradient ?",out_of_scope
+"Écris une fonction Python qui trie une liste",out_of_scope
+"Corrige ce code JavaScript qui plante",out_of_scope
+"Comment installer pandas avec pip ?",out_of_scope
+"Quelle est la différence entre une liste et un tuple en Python ?",out_of_scope
+"Comment faire une jointure en SQL ?",out_of_scope
+"Explique-moi Docker en deux phrases",out_of_scope
+"Traduis bonjour comment ça va en anglais",out_of_scope
+"Comment dit-on merci en japonais ?",out_of_scope
+"Traduis ce paragraphe en espagnol",out_of_scope
+"Raconte-moi une blague",out_of_scope
+"Écris un poème sur la mer",out_of_scope
+"Invente une histoire pour enfants avec un dragon",out_of_scope
+"Écris une chanson sur l'amitié",out_of_scope
+"Donne-moi une citation inspirante",out_of_scope
+"Quel film regarder ce soir ?",out_of_scope
+"Recommande-moi une série sur Netflix",out_of_scope
+"Quels sont les meilleurs livres de science-fiction ?",out_of_scope
+"Quelle musique écouter pour se concentrer ?",out_of_scope
+"Réserve-moi un billet de train pour Bordeaux",out_of_scope
+"Trouve-moi un vol pas cher pour Rome",out_of_scope
+"Quel hôtel choisir à Barcelone ?",out_of_scope
+"Commande-moi une pizza",out_of_scope
+"Où acheter un ordinateur portable pas cher ?",out_of_scope
+"Quel smartphone acheter en 2026 ?",out_of_scope
+"Compare l'iPhone et le Samsung Galaxy",out_of_scope
+"Comment soigner un rhume rapidement ?",out_of_scope
+"Quels sont les symptômes de la grippe ?",out_of_scope
+"Combien de calories dans une banane ?",out_of_scope
+"Donne-moi un programme de musculation",out_of_scope
+"Comment mieux dormir la nuit ?",out_of_scope
+"Quel est le cours du bitcoin aujourd'hui ?",out_of_scope
+"Comment investir en bourse quand on est étudiant ?",out_of_scope
+"Convertis 100 dollars en euros",out_of_scope
+"Combien de kilomètres entre Paris et Lyon ?",out_of_scope
+"Convertis 30 degrés Celsius en Fahrenheit",out_of_scope
+"Quelle heure est-il à New York ?",out_of_scope
+"Quel est mon signe astrologique si je suis né en mars ?",out_of_scope
+"Quelles sont les actualités du jour ?",out_of_scope
+"Résume-moi l'histoire de la Seconde Guerre mondiale",out_of_scope
+"Qu'est-ce que le sens de la vie ?",out_of_scope
+"Donne-moi des conseils pour réussir un entretien d'embauche",out_of_scope
+"Comment rédiger un bon CV ?",out_of_scope
+"Aide-moi à faire mes devoirs de physique",out_of_scope
+"Explique la photosynthèse",out_of_scope
+"Pourquoi le ciel est bleu ?",out_of_scope
+"Comment fonctionne un moteur électrique ?",out_of_scope
+"Quel est le meilleur langage de programmation ?",out_of_scope
+"Fais-moi un résumé du livre 1984",out_of_scope
+"Quels sont les horaires du musée du Louvre ?",out_of_scope
+"Comment changer une roue de voiture ?",out_of_scope
+"Comment entretenir une plante verte ?",out_of_scope
+"Quelle race de chien choisir pour un appartement ?",out_of_scope
+"Donne-moi des idées de cadeau de Noël",out_of_scope
+"Comment apprendre la guitare rapidement ?",out_of_scope
+"Quel est le prix de l'essence en ce moment ?",out_of_scope
+"Que faire à Paris ce week-end ?",out_of_scope
+"Peux-tu jouer aux échecs avec moi ?",out_of_scope
+"Quelle est la vitesse de la lumière ?",out_of_scope
+"Combien de jours y a-t-il dans une année bissextile ?",out_of_scope
+"Quel est le synonyme de rapide ?",out_of_scope
+"Conjugue le verbe aller au futur",out_of_scope
+"Donne-moi une définition de l'intelligence artificielle",out_of_scope
+"Génère une image de chat",out_of_scope
+"Quels sont les avantages du télétravail ?",out_of_scope
