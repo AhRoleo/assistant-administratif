@@ -1,7 +1,7 @@
-# assistant-mcp-nlp — Agent NLP Plan-and-Execute sur Google Workspace
+# assistant-mcp-nlp - Agent NLP Plan-and-Execute sur Google Workspace
 
 Assistant qui comprend une demande en français (« Vérifie si je suis libre mercredi à 15h ; si oui crée un Meet
-et envoie le lien à sarah@esgi.fr ») et l'exécute sur **Google Agenda** et **Gmail** via deux serveurs **MCP**.
+et envoie le lien à roleoahotondji@gmail.com ») et l'exécute sur **Google Agenda** et **Gmail** via deux serveurs **MCP**.
 
 Principe clé : **le LLM ne fait que planifier**. Il produit un `ActionPlan` JSON validé par Pydantic,
 puis un executor **déterministe** l'exécute. L'exécution est donc testable sans LLM (`--json-file`).
@@ -57,17 +57,6 @@ uv run mlflow ui        # http://127.0.0.1:5000 (lit sqlite:///mlflow.db)
 
 La commande `run` affiche aussi les entités extraites par regex (TD2), le plan, le rapport d'exécution,
 les tokens, la latence et le coût.
-
-## Intégration des TD
-
-| TD | Fichier | Contenu |
-|---|---|---|
-| TD1 | `src/agent/ml_router.py` | CountVectorizer (1-2 grammes) + LogisticRegression, validation croisée 5 folds, `models/intent_router.joblib`. Coupe vers `out_of_scope` si p ≥ 0.6. |
-| TD2 | `src/agent/entities.py` | Regex : e-mails, heures (`15h`, `15h30`, `15:00`, `midi`), durées (`45 min`, `1h30`, `une demi-heure`, `de 14h à 15h`). Comparée au LLM (`regex_vs_llm_agreement`, `regex_entity_accuracy` vs `llm_entity_accuracy`). |
-| TD3 | `src/agent/prompts.py`, `orchestrator.py` | V1 zero-shot ; V2 = règles + table des 14 prochains jours + 4 exemples few-shot + champ `reasoning`. `temperature=0`, tokens, latence, coût. |
-| TD4 | `src/evaluation/metrics.py` | Cosinus entre le corps de mail prédit et la référence (`paraphrase-multilingual-MiniLM-L12-v2`, local). |
-| TD5 | `src/schemas/models.py` | `ActionPlan` / `Action` / `ExecutionReport` / `StepResult` + validation des arguments de chaque outil. |
-| TD6 | `src/agent/cache.py`, `src/evaluation/evaluate.py` | Cache JSON local ; tracking MLflow de tous les runs (paramètres, métriques, prompt, plans, rapports). |
 
 ## Évaluation
 
