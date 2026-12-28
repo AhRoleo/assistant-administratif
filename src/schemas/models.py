@@ -183,3 +183,59 @@ class ExecutionReport(BaseModel):
     steps: list[StepResult] = Field(default_factory=list)
     # Ajout par rapport à la spec : question de clarification / message d'erreur lisible.
     message: str | None = None
+
+
+# ---------------------------------------------------------------------------
+# Agent ReAct
+# ---------------------------------------------------------------------------
+FinalStatus = Literal["success", "conflict", "needs_clarification", "out_of_scope", "error"]
+
+
+class ReactAction(BaseModel):
+    outil: ToolName
+    arguments: dict[str, Any] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _validate_arguments(self) -> "ReactAction":
+        args_model = TOOL_ARGS_MODELS[self.outil]
+        self.arguments = args_model.model_validate(self.arguments).model_dump()
+        return self
+
+
+class ReactFin(BaseModel):
+    statut: FinalStatus
+    message: str = Field(min_length=1)
+
+
+class ReactStep(BaseModel):
+    pensee: str = ""
+    action: ReactAction | None = None
+    fin: ReactFin | None = None
+
+    @model_validator(mode="after")
+    def _action_xor_fin(self) -> "ReactStep":
+        if (self.action is None) == (self.fin is None):
+            raise ValueError("la réponse doit contenir soit 'action', soit 'fin' (exactement un des deux)")
+        return self
+
+
+class LogEntry(BaseModel):
+    tour: int
+    pensee: str = ""
+    outil: str
+    arguments: dict[str, Any] = Field(default_factory=dict)
+    resultat: dict[str, Any] | None = None
+    erreur: str | None = None
+    duree_ms: int = 0
+    tokens: int = 0
+
+
+class ReactReport(BaseModel):
+    statut: Literal["success", "conflict", "needs_clarification", "out_of_scope", "error", "max_tours"]
+    message: str | None = None
+    nb_tours: int = 0
+    journal: list[LogEntry] = Field(default_factory=list)
+    is_available: bool | None = None
+    meet_link: str | None = None
+    email_sent: bool = False
+    emails_envoyes: int = 0

@@ -15,6 +15,7 @@ mlartifacts/
 mlflow.db
 data/cache/
 data/eval_results/
+data/react_runs/
 data/outbox.json
 
 # Notebooks

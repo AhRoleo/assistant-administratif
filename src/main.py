@@ -1,9 +1,10 @@
-"""CLI : train-router | run | evaluate | auth-google.
+"""CLI : train-router | run | react | evaluate | auth-google.
 
 Exemples :
   uv run python -m src.main train-router
   uv run python -m src.main run --query "Suis-je libre demain à 10h ?" --mode mock --model openai/gpt-oss-20b --prompt v2
   uv run python -m src.main run --json-file examples/demo_plan.json --mode mock
+  uv run python -m src.main react --query "Meet 'Point stage' vendredi 13h30 avec lina@esgi.fr, sinon le premier créneau libre après" --mode mock
   uv run python -m src.main evaluate --model openai/gpt-oss-120b --prompt v2 --router --self-correct --run-name r5_v2_router_selfcorr
 """
 
@@ -111,6 +112,56 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0 if report.overall_status != "error" else 1
 
 
+def _print_journal(journal: list[Any]) -> None:
+    print("\n--- Journal des appels ---")
+    if not journal:
+        print("(aucun appel d'outil)")
+    for e in journal:
+        outcome = f"ERREUR : {e.erreur}" if e.erreur else json.dumps(e.resultat, ensure_ascii=False)
+        print(f"[tour {e.tour}] {e.pensee}")
+        print(f"   {e.outil}({json.dumps(e.arguments, ensure_ascii=False)})")
+        print(f"   -> {outcome}  ({e.duree_ms} ms, {e.tokens} tokens)")
+
+
+def cmd_react(args: argparse.Namespace) -> int:
+    from src.agent.mcp_client import MCPClient
+    from src.agent.react_agent import ReactAgent
+
+    mode = args.mode or get_mode()
+    model = args.model or get_default_model()
+    today = get_reference_date(args.today)
+    print(f"Requête : {args.query}")
+    print(f"agent=ReAct | mode={mode} | modèle={model} | router={args.router} | "
+          f"max_tours={args.max_tours} | aujourd'hui={today}\n")
+
+    agent = ReactAgent(model, use_router=args.router, max_tours=args.max_tours,
+                       reference_date=today, verbose=True)
+
+    async def _run() -> Any:
+        async with MCPClient(mode=mode) as client:
+            return await agent.run(args.query, client)
+
+    result = asyncio.run(_run())
+    report = result.report
+    _print_journal(report.journal)
+    print(f"\nsource={result.source} | tours={report.nb_tours} | appels LLM={result.llm_calls} | "
+          f"réponses invalides={result.invalid_answers} | tokens in/out={result.tokens_in}/{result.tokens_out} | "
+          f"latence LLM={result.latency_ms:.0f} ms | coût={result.cost_usd:.6f} $")
+    _print_json("ReactReport (sans journal)", report.model_dump(exclude={"journal"}))
+    if args.save:
+        from datetime import datetime
+
+        from src.config import REACT_RUNS_DIR
+
+        if args.save == "auto":
+            REACT_RUNS_DIR.mkdir(parents=True, exist_ok=True)
+            args.save = str(REACT_RUNS_DIR / f"react_{datetime.now():%Y%m%d_%H%M%S}.json")
+        Path(args.save).write_text(json.dumps(result.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"\nRésultat complet (rapport + journal + sorties brutes) : {args.save}")
+    print(f"\n=> [{report.statut}] {report.message or ''}")
+    return 0 if report.statut not in ("error", "max_tours") else 1
+
+
 def cmd_train_router(args: argparse.Namespace) -> int:
     from src.agent.ml_router import train_router
     from src.config import ROUTER_MODEL_PATH
@@ -174,6 +225,17 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--no-cache", action="store_true", help="désactive le cache des plans")
     run.add_argument("--today", help="date de référence YYYY-MM-DD (défaut : REFERENCE_DATE du .env)")
 
+    react = sub.add_parser("react", help="Agent ReAct : pensée -> outil -> observation, avec journal des appels")
+    react.add_argument("--query", required=True, help="requête en langage naturel")
+    react.add_argument("--mode", choices=["mock", "live"], help="défaut : MODE du .env")
+    react.add_argument("--model", choices=AVAILABLE_MODELS, help="modèle Groq (défaut : MODEL du .env)")
+    react.add_argument("--router", action="store_true", help="active le router TD1 avant le LLM")
+    react.add_argument("--max-tours", type=int, default=8, help="nombre maximum de tours (défaut : 8)")
+    react.add_argument("--today", help="date de référence YYYY-MM-DD (défaut : REFERENCE_DATE du .env)")
+    react.add_argument("--save", nargs="?", const="auto",
+                       help="enregistre le résultat complet (rapport + journal) en JSON ; "
+                            "sans chemin : data/react_runs/react_<date-heure>.json")
+
     ev = sub.add_parser("evaluate", help="Évalue le pipeline sur data/eval_dataset.json et logge dans MLflow")
     add_llm_options(ev)
     ev.add_argument("--run-name", help="nom du run MLflow (ex. r1_v1_zeroshot_20b)")
@@ -195,6 +257,7 @@ def main(argv: list[str] | None = None) -> int:
     handlers = {
         "train-router": cmd_train_router,
         "run": cmd_run,
+        "react": cmd_react,
         "evaluate": cmd_evaluate,
         "auth-google": cmd_auth_google,
     }

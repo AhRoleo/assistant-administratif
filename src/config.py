@@ -22,6 +22,7 @@ ROUTER_TRAIN_PATH = DATA_DIR / "router_train.csv"
 ROUTER_MODEL_PATH = MODELS_DIR / "intent_router.joblib"
 EVAL_DATASET_PATH = DATA_DIR / "eval_dataset.json"
 EVAL_RESULTS_DIR = DATA_DIR / "eval_results"
+REACT_RUNS_DIR = DATA_DIR / "react_runs"
 CREDENTIALS_PATH = ROOT_DIR / "credentials.json"
 TOKEN_PATH = ROOT_DIR / "token.json"
 

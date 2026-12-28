@@ -1,0 +1,104 @@
+{
+  "query": "Crée un Meet 'Point stage' vendredi à 13h30 avec lina@esgi.fr, sinon le premier créneau libre après, et envoie-lui le lien.",
+  "model": "openai/gpt-oss-20b",
+  "report": {
+    "statut": "success",
+    "message": "Meet 'Point stage' créé vendredi à 14h, lien envoyé à lina@esgi.fr.",
+    "nb_tours": 5,
+    "journal": [
+      {
+        "tour": 1,
+        "pensee": "Je vérifie vendredi 13h30 le 2026-12-04.",
+        "outil": "check_availability",
+        "arguments": {
+          "date": "2026-12-04",
+          "start_time": "13:30",
+          "duration_minutes": 30
+        },
+        "resultat": {
+          "is_available": false,
+          "conflict_title": "Déjeuner équipe"
+        },
+        "erreur": null,
+        "duree_ms": 46,
+        "tokens": 0
+      },
+      {
+        "tour": 2,
+        "pensee": "",
+        "outil": "check_availability",
+        "arguments": {
+          "date": "2026-12-04",
+          "start_time": "14:00",
+          "duration_minutes": 30
+        },
+        "resultat": {
+          "is_available": true,
+          "conflict_title": null
+        },
+        "erreur": null,
+        "duree_ms": 2,
+        "tokens": 0
+      },
+      {
+        "tour": 3,
+        "pensee": "Libre à 14h, je crée le Meet.",
+        "outil": "create_meeting",
+        "arguments": {
+          "title": "Point stage",
+          "date": "2026-12-04",
+          "start_time": "14:00",
+          "duration_minutes": 30,
+          "attendees": [
+            "lina@esgi.fr"
+          ],
+          "description": "Point sur le stage",
+          "send_updates": "none"
+        },
+        "resultat": {
+          "event_id": "mock-evt-001",
+          "meet_link": "https://meet.google.com/mock-2da-c246-a60"
+        },
+        "erreur": null,
+        "duree_ms": 5,
+        "tokens": 1774
+      },
+      {
+        "tour": 4,
+        "pensee": "",
+        "outil": "send_email",
+        "arguments": {
+          "to": "lina@esgi.fr",
+          "subject": "Point stage - lien Meet",
+          "body": "Salut Lina,\n\nLe créneau initial de 13h30 était pris. Nous nous retrouvons donc vendredi à 14h.\n\nLien Meet : https://meet.google.com/mock-2da-c246-a60\n\nBonne journée !"
+        },
+        "resultat": {
+          "message_id": "mock-msg-b7f2db1067c1",
+          "sent": true
+        },
+        "erreur": null,
+        "duree_ms": 5,
+        "tokens": 0
+      }
+    ],
+    "is_available": true,
+    "meet_link": "https://meet.google.com/mock-2da-c246-a60",
+    "email_sent": true,
+    "emails_envoyes": 1
+  },
+  "source": "llm",
+  "tokens_in": 3582,
+  "tokens_out": 160,
+  "latency_ms": 1374.3425829452462,
+  "cost_usd": 0.00031665,
+  "llm_calls": 5,
+  "invalid_answers": 0,
+  "router_proba_out_of_scope": null,
+  "raw_outputs": [
+    "{\"pensee\": \"Je vérifie vendredi 13h30 le 2026-12-04.\", \"action\": {\"outil\": \"check_availability\", \"arguments\": {\"date\": \"2026-12-04\", \"start_time\": \"13:30\", \"duration_minutes\": 30}}}",
+    "{\"pensee\": \"\", \"action\": {\"outil\": \"check_availability\", \"arguments\": {\"date\": \"2026-12-04\", \"start_time\": \"14:00\", \"duration_minutes\": 30}}}",
+    "{\"pensee\": \"Libre à 14h, je crée le Meet.\", \"action\": {\"outil\": \"create_meeting\", \"arguments\": {\"title\": \"Point stage\", \"date\": \"2026-12-04\", \"start_time\": \"14:00\", \"duration_minutes\": 30, \"attendees\": [\"lina@esgi.fr\"], \"description\": \"Point sur le stage\", \"send_updates\": \"none\"}}}",
+    "{\"pensee\": \"\", \"action\": {\"outil\": \"send_email\", \"arguments\": {\"to\": \"lina@esgi.fr\", \"subject\": \"Point stage - lien Meet\", \"body\": \"Salut Lina,\\n\\nLe créneau initial de 13h30 était pris. Nous nous retrouvons donc vendredi à 14h.\\n\\nLien Meet : {{meet_link}}\\n\\nBonne journée !\"}}}",
+    "{\"pensee\": \"Tout est fait.\", \"fin\": {\"statut\": \"success\", \"message\": \"Meet 'Point stage' créé vendredi à 14h, lien envoyé à lina@esgi.fr.\"}}"
+  ]
+}

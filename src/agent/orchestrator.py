@@ -26,7 +26,7 @@ from src.config import (
     get_reasoning_effort,
     get_reference_date,
 )
-from src.schemas.models import ActionPlan
+from src.schemas.models import TOOL_ARGS_MODELS, ActionPlan
 
 
 class PlanParseError(ValueError):
@@ -93,6 +93,26 @@ def parse_plan(text: str) -> ActionPlan:
         return ActionPlan.model_validate(data)
     except ValidationError as exc:
         raise PlanParseError(_format_validation_error(exc)) from exc
+
+
+def unwrap_tool_call(failed_generation: str) -> str:
+    """Récupère la réponse de gpt-oss emballée dans un faux appel d'outil (Groq "tool_use_failed")."""
+    try:
+        wrapped = json.loads(failed_generation)
+    except (json.JSONDecodeError, TypeError):
+        return failed_generation or ""
+    if not isinstance(wrapped, dict) or "arguments" not in wrapped:
+        return failed_generation
+    inner = wrapped["arguments"]
+    if isinstance(inner, str):
+        try:
+            inner = json.loads(inner)
+        except json.JSONDecodeError:
+            return inner
+    name = wrapped.get("name")
+    if isinstance(inner, dict) and name in TOOL_ARGS_MODELS and not {"pensee", "action", "fin"} & set(inner):
+        inner = {"pensee": "", "action": {"outil": name, "arguments": inner}}
+    return json.dumps(inner, ensure_ascii=False)
 
 
 def _retry_after_seconds(exc: Exception, attempt: int) -> float:
@@ -191,6 +211,12 @@ class Orchestrator:
                     error = body.get("error", body) if isinstance(body, dict) else {}
                     failed = error.get("failed_generation", "") if isinstance(error, dict) else ""
                     return failed or "", 0, 0, latency
+                # gpt-oss répond via un faux appel d'outil (usage non renvoyé : 0 token compté)
+                if getattr(exc, "code", None) == "tool_use_failed" or "tool_use_failed" in message:
+                    body = getattr(exc, "body", None) or {}
+                    error = body.get("error", body) if isinstance(body, dict) else {}
+                    failed = error.get("failed_generation", "") if isinstance(error, dict) else ""
+                    return unwrap_tool_call(failed), 0, 0, latency
                 # Paramètre non supporté par le modèle -> on le retire et on recommence
                 for param in ("reasoning_effort", "response_format"):
                     if param in message and param in self._extra_params:
